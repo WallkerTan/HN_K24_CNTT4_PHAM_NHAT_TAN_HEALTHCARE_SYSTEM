@@ -12,4 +12,5 @@ public interface IPersonRepository extends JpaRepository<Person,Long> {
     Boolean existsByUsername(String name);
     Optional<Person> findByUsername(String username);
     Optional<Person> findFirstByOrderByIdDesc();
+    boolean existsByEmail(String email);
 }

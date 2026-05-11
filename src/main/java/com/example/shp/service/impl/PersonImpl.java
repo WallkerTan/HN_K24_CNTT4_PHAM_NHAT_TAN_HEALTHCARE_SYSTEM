@@ -62,6 +62,11 @@ public class PersonImpl implements IPersonService{
     }
 
     @Override
+    public boolean checkEmail(String email) {
+        return personRepo.existsByEmail(email);
+    }
+
+    @Override
     public boolean existsByUsername(String username) {
         return personRepo.existsByUsername(username);
     }

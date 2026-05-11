@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div id="records" class="tab-content" th:fragment="records()">
+    <div class="page-header">
+        <h1 class="page-title">Hồ sơ bệnh nhân</h1>
+        <p class="page-subtitle">Xem và quản lý thông tin hồ sơ của bệnh nhân</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Tổng lịch khám</div>
+            <div class="stat-value">12</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Đơn thuốc</div>
+            <div class="stat-value">8</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Xét nghiệm</div>
+            <div class="stat-value">15</div>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+        <!-- Thông tin bệnh nhân -->
+        <div class="records-container">
+            <h3 style="margin-bottom: 16px; color: #222;">Thông tin cá nhân</h3>
+            <div style="font-size: 14px; line-height: 2;">
+                <div><strong>Họ tên:</strong> Trần Thị B</div>
+                <div><strong>Ngày sinh:</strong> 15/06/1990</div>
+                <div><strong>Giới tính:</strong> Nữ</div>
+                <div><strong>CMND:</strong> 123456789</div>
+                <div><strong>Điện thoại:</strong> 0912345678</div>
+                <div><strong>Địa chỉ:</strong> 123 Đường Lê Lợi, TP.HCM</div>
+                <div><strong>Nhóm máu:</strong> O+</div>
+                <div><strong>Dị ứng:</strong> Không có</div>
+            </div>
+        </div>
+
+        <!-- Bệnh sử -->
+        <div class="records-container">
+            <h3 style="margin-bottom: 16px; color: #222;">Bệnh sử quá khứ</h3>
+            <div class="record-item">
+                <div class="record-title">Huyết áp cao (2022-nay)</div>
+                <div class="record-content">Bệnh nhân đư���c chẩn đoán mắc tăng huyết áp, hiện đang kiểm soát bằng thuốc.</div>
+            </div>
+            <div class="record-item">
+                <div class="record-title">Cao huyết áp (2020-2021)</div>
+                <div class="record-content">Tiền sử mắc bệnh đã được kiểm soát tốt.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="records-container">
+        <h3 style="margin-bottom: 16px; color: #222;">Lịch sử khám bệnh gần đây</h3>
+
+        <div class="record-item">
+            <div class="record-title">Khám tổng quát - 12/05/2026</div>
+            <div class="record-date">Bác sĩ: Dr. Nguyễn Văn A</div>
+            <div class="record-content">
+                <strong>Chuẩn đoán:</strong> Huyết áp cao giai đoạn 1
+                <br><strong>Kết quả xét nghiệm:</strong> Hemoglobin 13.5 g/dL (bình thường)
+                <br><strong>Đơn thuốc:</strong> Lisinopril 10mg x 1 viên/ngày
+            </div>
+        </div>
+
+        <div class="record-item">
+            <div class="record-title">Khám tim mạch - 05/05/2026</div>
+            <div class="record-date">Bác sĩ: Dr. Phạm Thị C</div>
+            <div class="record-content">
+                <strong>Chuẩn đoán:</strong> Tim khỏe
+                <br><strong>Kết quả xét nghiệm:</strong> ECG bình thường
+                <br><strong>Tư vấn:</strong> Tăng hoạt động thể chất, ăn uống lành mạnh
+            </div>
+        </div>
+
+        <div class="record-item">
+            <div class="record-title">Khám ngoại tổng quát - 28/04/2026</div>
+            <div class="record-date">Bác sĩ: Dr. Nguyễn Văn A</div>
+            <div class="record-content">
+                <strong>Chuẩn đoán:</strong> Khám định kỳ
+                <br><strong>Kết quả xét nghiệm:</strong> Tất cả chỉ số bình thường
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

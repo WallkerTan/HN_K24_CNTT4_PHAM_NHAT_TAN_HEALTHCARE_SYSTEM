@@ -14,7 +14,7 @@ public interface IDoctorService {
     Doctor updateDoctor(DoctorDTO doctorDTO);
     Doctor saveDoctor(DoctorDTO doctorDTO);
     void deleteDoctor(Long id);
-
+    Doctor loginDoctor(String username, String password);
     Page<Doctor> searchDoctorsByUsername(String username, int page, int size);
 
     Page<Doctor> searchDoctorsByDepartment(String departmentName, int page, int size);

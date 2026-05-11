@@ -82,10 +82,62 @@
 
                 <input th:if="${formObject==null}" type="password"
                        name="password"
-                       >
+                >
                 <input th:if="${formObject!=null}" type="text" name="password" th:field="*{password}">
                 <label class="form-label" data-text="PASSWORD"
                 >PASSWORD</label>
+                <!-- ERROR -->
+                <small th:if="${errorMessage != null}"
+                       th:text="${errorMessage!=null?errorMessage:passwordMessage}"
+                       class="text-danger">
+                </small>
+
+            </div>
+
+            <!-- DEPARTMENT (chỉ cho doctor register) -->
+            <div class="form-group" th:if="${showform == 5}">
+                <select name="departmentId"
+                        th:field="*{departmentId}"
+                        class="form-control">
+                    <option value="">-- Chọn chuyên khoa --</option>
+                    <option th:each="d : ${department}"
+                            th:value="${d.id}"
+                            th:text="${d.name}">
+                    </option>
+                </select>
+                <small th:if="${errorMessage != null}"
+                       th:text="${errorMessage}"
+                       class="text-danger">
+                </small>
+
+            </div>
+
+
+            <!-- education -->
+            <div class="form-group" th:if="${showform == 5}">
+
+                <input th:if="${formObject==null}" type="text"
+                       name="education"
+                >
+                <input th:if="${formObject!=null}" type="text" name="education" th:field="*{education}">
+                <label class="form-label" data-text="education"
+                >education</label>
+                <!-- ERROR -->
+                <small th:if="${errorMessage != null}"
+                       th:text="${errorMessage!=null?errorMessage:passwordMessage}"
+                       class="text-danger">
+                </small>
+
+            </div>
+            <!-- experience -->
+            <div class="form-group" th:if="${showform == 5}">
+
+                <input th:if="${formObject==null}" type="text"
+                       name="experience"
+                >
+                <input th:if="${formObject!=null}" type="text" name="experience" th:field="*{experience}">
+                <label class="form-label" data-text="experience"
+                >experience</label>
                 <!-- ERROR -->
                 <small th:if="${errorMessage != null}"
                        th:text="${errorMessage!=null?errorMessage:passwordMessage}"

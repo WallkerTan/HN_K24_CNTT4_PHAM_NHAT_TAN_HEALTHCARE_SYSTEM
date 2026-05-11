@@ -228,8 +228,7 @@
                         th:text="${d.name}">
                 </option>
             </select>
-
-            <small class="error">bug</small>
+            <small class="error" th:if="${errorMessage!=null}" th:text="${errorMessage}">bug</small>
         </div>
 
         <div class="appointment-form-row">
@@ -274,6 +273,7 @@
                         style="width: auto; margin-right: 8px;">
                 <span>Tôi đồng ý với <strong>điều khoản và chính sách bảo mật</strong></span>
             </label>
+            <small class="error" th:if="${agreeMessage!=null}" th:text="${agreeMessage}"></small>
         </div>
 
         <!-- Nút hành động -->

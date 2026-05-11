@@ -47,6 +47,11 @@ public class DoctorImpl implements IDoctorService {
     }
 
     @Override
+    public Doctor loginDoctor(String username, String password) {
+        return doctorRepository.findByUsernameAndPassword(username,password);
+    }
+
+    @Override
     public Page<Doctor> searchDoctorsByUsername(String username, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         return doctorRepository.findByUsernameContaining(username, pageable);
@@ -57,32 +62,27 @@ public class DoctorImpl implements IDoctorService {
         Pageable pageable = PageRequest.of(page, size);
         return doctorRepository.findByDepartment_NameContaining(departmentName,pageable);
     }
+    private Doctor toDoctor(DoctorDTO dto) {
+        Doctor doctor = new Doctor(); // luôn tạo mới khi register
 
-    private Doctor toDoctor(DoctorDTO doctorDTO) {
-        Doctor doctor;
-        if(doctorDTO.getId()==null){
-            doctor = new Doctor();
-        }else{
-            doctor = doctorRepository.findById(doctorDTO.getId()).orElse(null);
-        }
+        doctor.setFullName(dto.getFullName());
+        doctor.setUsername(dto.getUsername());
+        doctor.setPassword(dto.getPassword());
+        doctor.setPhone(dto.getPhone());
+        doctor.setEmail(dto.getEmail());
+        doctor.setBalance(dto.getBalance());
+        doctor.setRole(dto.getRole());
+        doctor.setStatus(dto.getStatus());
 
-        doctor.setFullName(doctorDTO.getFullName());
-        doctor.setUsername(doctorDTO.getUsername());
-        doctor.setPassword(doctorDTO.getPassword());
-        doctor.setPhone(doctorDTO.getPhone());
-        doctor.setEmail(doctorDTO.getEmail());
-        doctor.setBalance(doctorDTO.getBalance());
-        doctor.setRole(doctorDTO.getRole());
-        doctor.setStatus(doctorDTO.getStatus());
-
-        doctor.setEducation(doctorDTO.getEducation());
-        doctor.setExperience(doctorDTO.getExperience());
+        doctor.setEducation(dto.getEducation());
+        doctor.setExperience(dto.getExperience());
 
         Department department = departmentRepository
-                .findById(doctorDTO.getDepartmentId())
-                .orElseThrow();
+                .findById(dto.getDepartmentId())
+                .orElseThrow(() -> new RuntimeException("Department not found"));
 
         doctor.setDepartment(department);
+
         return doctor;
     }
 }

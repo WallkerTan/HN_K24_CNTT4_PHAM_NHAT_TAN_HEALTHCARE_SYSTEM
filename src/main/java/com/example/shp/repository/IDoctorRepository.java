@@ -11,4 +11,5 @@ public interface IDoctorRepository extends JpaRepository<Doctor, Long> {
     Doctor findByUsername(String username);
     Boolean existsByUsername(String username);
     Page<Doctor> findByDepartment_NameContaining(String name, Pageable pageable);
+    Doctor findByUsernameAndPassword(String username, String password);
 }

@@ -21,6 +21,6 @@ public interface IPersonService {
 
     Person findByUsername(String username);
     Page<Person> searchPersonsByUsername(String username, int page, int size);
-
+    boolean checkEmail(String email);
     boolean existsByUsername(String username);
 }

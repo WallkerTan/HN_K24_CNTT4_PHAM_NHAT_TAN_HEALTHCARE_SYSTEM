@@ -52,27 +52,31 @@
             </thead>
 
             <tbody>
-
             <tr th:each="a : ${Appointments}">
                 <td>
                     <span th:text="${a.appointmentDate}"></span>
                     -
                     <span th:text="${a.appointmentTime}"></span>
                 </td>
-                <td th:text="${a.doctor.fullName}"></td>
-                <td th:text="${a.doctor.department.name}"></td>
-                <td th:text="${a.doctor.room}"></td>
+
+                <td th:text="${a.doctor != null ? a.doctor.fullName : 'Đang chờ'}"></td>
+
+                <td th:text="${a.doctor != null ? a.doctor.department.name : '---'}"></td>
+
+                <td th:text="${a.doctor != null ? a.doctor.room : '---'}"></td>
+
                 <td>
         <span
                 class="badge"
                 th:classappend="
-                ${a.status.name() == 'CONFIRMED'} ? 'badge-success' :
-                (${a.status.name() == 'PENDING'} ? 'badge-warning' :
-                'badge-danger')
+            ${a.status != null && a.status.name() == 'CONFIRMED'} ? 'badge-success' :
+            (${a.status != null && a.status.name() == 'PENDING'} ? 'badge-warning' :
+            'badge-danger')
             "
-                th:text="${a.status}">
+                th:text="${a.status != null ? a.status : 'WAITING'}">
         </span>
                 </td>
+
                 <td>
                     <button class="card-btn">
                         Chi tiết

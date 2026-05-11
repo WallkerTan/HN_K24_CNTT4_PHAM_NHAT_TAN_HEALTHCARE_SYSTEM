@@ -39,30 +39,22 @@
         </div>
 
     </div>
-<!--    home-->
-<!--    <div th:if="${PagePatient == 0}" >-->
-<!--        <div th:replace="Patient/MainContainer :: MainContainer()"></div>-->
-<!--    </div>-->
-<!--    create-->
-<!--    <div th:if="${PagePatient == 1}" >-->
-<!--        <div th:replace="Patient/CreateAppointment :: CreateAppointment()"></div>-->
-<!--    </div>-->
 </div>
 
 <script>
     // Thêm hiệu ứng click cho sidebar links
-    // document.querySelectorAll('.sidebar-link').forEach(link => {
-    //     link.addEventListener('click', (e) => {
-    //
-    //         // chỉ chặn khi href = #
-    //         if(link.getAttribute('href') === '#'){
-    //             e.preventDefault();
-    //         }
-    //
-    //         document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
-    //         link.classList.add('active');
-    //     });
-    // });
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+
+            // chỉ chặn khi href = #
+            if(link.getAttribute('href') === '#'){
+                e.preventDefault();
+            }
+
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
 </script>
 </body>
 </html>

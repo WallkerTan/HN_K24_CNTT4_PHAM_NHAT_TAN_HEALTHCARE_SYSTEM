@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - MediCare</title>
+    <link rel="stylesheet" href="../static/DasboardDoctor.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <a href="#" class="navbar-logo">MediCare</a>
+    <div class="navbar-right">
+        <div class="user-menu">
+            <div class="user-avatar">BS</div>
+            <div>
+                <div style="font-weight: 500; font-size: 14px;">Dr. Nguyễn Văn A</div>
+                <div style="font-size: 12px; color: #999;">Chuyên khoa Tim mạch</div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<div class="container">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <a href="#appointments" class="sidebar-link active" onclick="switchTab('appointments')">
+                    📅 Lịch khám
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#prescription" class="sidebar-link" onclick="switchTab('prescription')">
+                    💊 Kê đơn
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#diagnosis" class="sidebar-link" onclick="switchTab('diagnosis')">
+                    🔬 Chuẩn đoán
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#records" class="sidebar-link" onclick="switchTab('records')">
+                    📋 Hồ sơ bệnh nhân
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Khác</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        <span class="sidebar-icon">⚙️</span>
+                        <span>Cài Đặt</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a th:href="@{/logout}" class="sidebar-link">
+                        <span class="sidebar-icon">🚪</span>
+                        <span>Đăng Xuất</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+        <!-- ===== TAB: APPOINTMENTS ===== -->
+        <div th:replace="Doctor/DoctorAppointments :: appointments()"></div>
+        <!-- ===== TAB: PRESCRIPTION ===== -->
+        <div th:replace="Doctor/DoctorPrescription :: prescription()"></div>
+        <!-- ===== TAB: DIAGNOSIS ===== -->
+        <div th:replace="Doctor/DoctorDiagnosis :: diagnosis()"></div>
+        <!-- ===== TAB: PATIENT RECORDS ===== -->
+        <div th:replace="Doctor/DoctorRecords :: records()"></div>
+
+    </main>
+</div>
+
+<script>
+    function switchTab(tabName) {
+        // Ẩn tất cả tab content
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(content => {
+            content.classList.remove('active');
+        });
+
+        // Bỏ active class từ tất cả links
+        const links = document.querySelectorAll('.sidebar-link');
+        links.forEach(link => {
+            link.classList.remove('active');
+        });
+
+        // Hiển thị tab được chọn
+        const selectedTab = document.getElementById(tabName);
+        if (selectedTab) {
+            selectedTab.classList.add('active');
+        }
+
+        // Thêm active class vào link được nhấp
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>

@@ -8,6 +8,9 @@
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
 }
+.none{
+    display: none;
+}
 
 * {
     margin: 0;

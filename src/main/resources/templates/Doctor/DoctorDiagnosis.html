@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div id="diagnosis" class="tab-content" th:fragment="diagnosis()">
+    <div class="page-header">
+        <h1 class="page-title">Chuẩn đoán & Kết quả xét nghiệm</h1>
+        <p class="page-subtitle">Ghi nhận chuẩn đoán và kết quả xét nghiệm cho bệnh nhân</p>
+    </div>
+
+    <div class="diagnosis-container">
+        <!-- Form chuẩn đoán -->
+        <form class="diagnosis-form">
+            <h3 style="margin-bottom: 16px; color: #222;">Chuẩn đoán</h3>
+
+            <div class="form-group">
+                <label>Chọn bệnh nhân</label>
+                <select required>
+                    <option value="">-- Chọn bệnh nhân --</option>
+                    <option value="BN001">BN001 - Trần Thị B</option>
+                    <option value="BN002">BN002 - Lê Văn C</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Chuẩn đoán chính</label>
+                <input type="text" placeholder="Ví dụ: Huyết áp cao" required>
+            </div>
+
+            <div class="form-group">
+                <label>Chuẩn đoán phụ</label>
+                <textarea placeholder="Các chuẩn đoán phụ khác..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Mô tả triệu chứng</label>
+                <textarea placeholder="Mô tả chi tiết triệu chứng bệnh nhân..." required></textarea>
+            </div>
+
+            <h3 style="margin-top: 24px; margin-bottom: 16px; color: #222;">Kết quả xét nghiệm</h3>
+
+            <div class="form-group">
+                <label>Tên xét nghiệm</label>
+                <input type="text" placeholder="Ví dụ: Xét nghiệm máu" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Giá trị</label>
+                    <input type="text" placeholder="Ví dụ: 120/80" required>
+                </div>
+                <div class="form-group">
+                    <label>Đơn vị</label>
+                    <input type="text" placeholder="Ví dụ: mmHg" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Chỉ số bình thường</label>
+                <input type="text" placeholder="Ví dụ: 100-140 mmHg">
+            </div>
+
+            <button type="button" class="btn btn-secondary" style="width: 100%;">+ Thêm xét nghiệm khác</button>
+        </form>
+
+        <!-- Danh sách kết quả -->
+        <div class="test-results">
+            <h3 style="margin-bottom: 16px; color: #222;">Kết quả xét nghiệm</h3>
+
+            <div class="test-item">
+                <div class="test-name">Xét nghiệm máu - Hemoglobin</div>
+                <div class="test-value">Giá trị: 13.5 g/dL | Bình thường: 12.0-17.0 g/dL</div>
+            </div>
+
+            <div class="test-item">
+                <div class="test-name">Xét nghiệm máu - Glucose</div>
+                <div class="test-value">Giá trị: 95 mg/dL | Bình thường: 70-100 mg/dL</div>
+            </div>
+
+            <div class="test-item">
+                <div class="test-name">Đo huyết áp</div>
+                <div class="test-value">Giá trị: 130/85 mmHg | Bình thường: 120-140 mmHg</div>
+            </div>
+
+            <div class="test-item">
+                <div class="test-name">Xét nghiệm nước tiểu</div>
+                <div class="test-value">Giá trị: Âm tính | Bình thường: Âm tính</div>
+            </div>
+
+            <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e8e8e8;">
+                <button class="btn btn-primary" style="width: 100%;">💾 Lưu chuẩn đoán</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div id="prescription" class="tab-content" th:fragment="prescription()">
+    <div class="page-header">
+        <h1 class="page-title">Kê đơn thuốc</h1>
+        <p class="page-subtitle">Tạo và quản lý đơn thuốc cho bệnh nhân</p>
+    </div>
+
+    <div class="prescription-container">
+        <!-- Form kê đơn -->
+        <form class="prescription-form">
+            <h3 style="margin-bottom: 16px; color: #222;">Thông tin bệnh nhân</h3>
+
+            <div class="form-group">
+                <label>Chọn bệnh nhân</label>
+                <select required>
+                    <option value="">-- Chọn bệnh nhân --</option>
+                    <option value="BN001">BN001 - Trần Thị B</option>
+                    <option value="BN002">BN002 - Lê Văn C</option>
+                    <option value="BN003">BN003 - Phạm Thị D</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Chuẩn đoán</label>
+                <input type="text" placeholder="Nhập chuẩn đoán" required>
+            </div>
+
+            <h3 style="margin-top: 24px; margin-bottom: 16px; color: #222;">Thêm thuốc</h3>
+
+            <div class="form-group">
+                <label>Tên thuốc</label>
+                <select required>
+                    <option value="">-- Chọn thuốc --</option>
+                    <option value="Aspirin">Aspirin 500mg</option>
+                    <option value="Amoxicillin">Amoxicillin 250mg</option>
+                    <option value="Ibuprofen">Ibuprofen 400mg</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Liều lượng</label>
+                    <input type="text" placeholder="Ví dụ: 1 viên" required>
+                </div>
+                <div class="form-group">
+                    <label>Cách dùng</label>
+                    <input type="text" placeholder="Ví dụ: Uống sau ăn" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Số lượng (viên/ml)</label>
+                    <input type="number" placeholder="30" required>
+                </div>
+                <div class="form-group">
+                    <label>Thời gian dùng (ngày)</label>
+                    <input type="number" placeholder="5" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Ghi chú</label>
+                <textarea placeholder="Ghi chú về thuốc..."></textarea>
+            </div>
+
+            <button type="button" class="btn btn-secondary" style="width: 100%; margin-bottom: 8px;">+ Thêm thuốc khác</button>
+        </form>
+
+        <!-- Danh sách thuốc đã kê -->
+        <div class="medicine-list">
+            <h3 style="margin-bottom: 16px; color: #222;">Danh sách thuốc trên đơn</h3>
+
+            <div class="medicine-item">
+                <div>
+                    <div class="medicine-info">Aspirin 500mg</div>
+                    <div class="medicine-dosage">1 viên, uống sau ăn, 30 viên</div>
+                </div>
+                <button class="btn btn-small btn-secondary" onclick="this.parentElement.remove()">Xóa</button>
+            </div>
+
+            <div class="medicine-item">
+                <div>
+                    <div class="medicine-info">Amoxicillin 250mg</div>
+                    <div class="medicine-dosage">1 viên x 3/ngày, 15 viên</div>
+                </div>
+                <button class="btn btn-small btn-secondary" onclick="this.parentElement.remove()">Xóa</button>
+            </div>
+
+            <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e8e8e8;">
+                <button class="btn btn-primary" style="width: 100%;">💾 Lưu đơn thuốc</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

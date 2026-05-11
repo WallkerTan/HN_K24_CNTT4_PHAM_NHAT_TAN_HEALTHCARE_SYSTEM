@@ -43,6 +43,6 @@ public class CurrentPersonImpl implements ICurrentPersonService {
 
     @Override
     public void logout() {
-        currentPersonRepository.deleteAll();
+        currentPersonRepository.deleteAllCurrent();
     }
 }
