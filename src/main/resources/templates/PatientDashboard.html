@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Bệnh Nhân - Hệ Thống Quản Lý Y Tế</title>
+    <link rel="stylesheet" href="../static/PatientDashboard.css">
+    <link rel="stylesheet" href="../static/CreateAppointment.css">
+    <link rel="stylesheet" href="../static/Navbar.css">
+    <link rel="stylesheet" href="../static/Sidebar.css">
+</head>
+<body>
+<!-- Navbar -->
+<div th:replace="Component/Navbar :: Navbar()"></div>
+
+<!-- Main Container -->
+<div class="container-main">
+    <!-- Sidebar -->
+    <div th:replace="Component/Sidebar :: Sidebar()"></div>
+
+    <!-- Main Content -->
+
+    <div style="width: 100%" th:switch="${PagePatient}">
+
+        <div th:case = 0>
+            <div th:replace="Patient/MainContainer :: MainContainer()"></div>
+        </div>
+
+        <div  th:case= 1>
+            <div th:replace="Patient/CreateAppointment :: CreateAppointment()"></div>
+        </div>
+
+        <div th:case=3>
+            <div th:replace="Patient/MainContainer :: MainContainer()"></div>
+        </div>
+
+        <div th:case="*">
+            Default page
+        </div>
+
+    </div>
+<!--    home-->
+<!--    <div th:if="${PagePatient == 0}" >-->
+<!--        <div th:replace="Patient/MainContainer :: MainContainer()"></div>-->
+<!--    </div>-->
+<!--    create-->
+<!--    <div th:if="${PagePatient == 1}" >-->
+<!--        <div th:replace="Patient/CreateAppointment :: CreateAppointment()"></div>-->
+<!--    </div>-->
+</div>
+
+<script>
+    // Thêm hiệu ứng click cho sidebar links
+    // document.querySelectorAll('.sidebar-link').forEach(link => {
+    //     link.addEventListener('click', (e) => {
+    //
+    //         // chỉ chặn khi href = #
+    //         if(link.getAttribute('href') === '#'){
+    //             e.preventDefault();
+    //         }
+    //
+    //         document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    //         link.classList.add('active');
+    //     });
+    // });
+</script>
+</body>
+</html>

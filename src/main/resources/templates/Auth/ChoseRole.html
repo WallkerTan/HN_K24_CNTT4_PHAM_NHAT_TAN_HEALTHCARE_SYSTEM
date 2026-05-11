@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <title>Healthcare Platform - Choose Your Role</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=close" />
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/AuthForm.css">
+    <link rel="stylesheet" href="/static/CardRole.css">
+</head>
+<body>
+<div class="main-container">
+    <section class="header-section">
+        <h1>Hệ Thống Y Tế Hiện Đại</h1>
+        <div>Hãy chọn vai trò của bạn để tiếp tục</div>
+    </section>
+
+    <div class="z">
+        <div th:replace="Component/CardRole :: CardRole('Bệnh nhân','Bạn sẽ là 1 bệnh nhân vô địch khổ','/login/patient')"></div>
+        <div th:replace="Component/CardRole :: CardRole('Bác sĩ','Bạn có thể quyết định sinh tử người khá','/login/doctor')"></div>
+        <div th:replace="~{Component/CardRole :: CardRole(
+            'Admin',
+            'Kí chủ trở thành TÂN VĨ ĐẠI, có thể can thiệp vào pháp tắc bệnh viện, 1 mình trấn giữ 1 hospital',
+            '/login/admin'
+        )}"></div>
+    </div>
+</div>
+
+<!-- LOGIN FORM - PATIENT/DOCTOR/ADMIN --><!-- LOGIN FORM -->
+<div th:if="${showform >= 1 && showform <= 5}">
+    <div th:replace="~{Component/AuthForm :: Form}"></div>
+</div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

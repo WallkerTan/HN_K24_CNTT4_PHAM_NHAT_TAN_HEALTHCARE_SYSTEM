@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt lịch hẹn - Hệ thống Y tế</title>
+    <style>
+        .appointment-container * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .appointment-container {
+            width: 100%;
+            margin: 20px;
+            background: white;
+        }
+
+        .appointment-form-header {
+            margin-bottom: 30px;
+        }
+
+        .appointment-form-header h1 {
+            font-size: 28px;
+            color: #222;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .appointment-form-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .appointment-form-group {
+            margin-bottom: 24px;
+        }
+
+        .appointment-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .appointment-required {
+            color: #e74c3c;
+            margin-left: 4px;
+        }
+
+        .appointment-container input[type="text"],
+        .appointment-container input[type="email"],
+        .appointment-container input[type="tel"],
+        .appointment-container input[type="date"],
+        .appointment-container input[type="time"],
+        .appointment-container select,
+        .appointment-container textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .appointment-container input[type="text"]:focus,
+        .appointment-container input[type="email"]:focus,
+        .appointment-container input[type="tel"]:focus,
+        .appointment-container input[type="date"]:focus,
+        .appointment-container input[type="time"]:focus,
+        .appointment-container select:focus,
+        .appointment-container textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .appointment-container textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .appointment-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .appointment-form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .appointment-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #222;
+            margin-top: 28px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .appointment-button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .appointment-container button {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .appointment-btn-submit {
+            background-color: #0066cc;
+            color: white;
+        }
+
+        .appointment-btn-submit:hover {
+            background-color: #0052a3;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+        }
+
+        .appointment-btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .appointment-btn-reset {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .appointment-btn-reset:hover {
+            background-color: #e0e0e0;
+        }
+
+        .appointment-info-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: #444;
+        }
+
+        .appointment-info-box strong {
+            color: #0066cc;
+        }
+
+        @media (max-width: 600px) {
+            .appointment-container {
+                padding: 24px;
+            }
+
+            .appointment-form-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .appointment-button-group {
+                flex-direction: column;
+            }
+
+            .appointment-form-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="appointment-container" th:fragment="CreateAppointment()">
+    <div class="appointment-form-header">
+        <h1>Đặt lịch hẹn</h1>
+        <p>Vui lòng điền đầy đủ thông tin để đặt lịch khám</p>
+    </div>
+
+    <div class="appointment-info-box">
+        <strong>Lưu ý:</strong> Các trường đánh dấu <span style="color: #e74c3c;">*</span> là bắt buộc
+    </div>
+
+    <form method="POST" action="/dashboard/patient/createAppointment" th:object="${newAppointment}">
+        <!-- Thông tin bệnh nhân -->
+        <div class="appointment-section-title">Thông tin bệnh nhân</div>
+
+        <!-- Tên bệnh nhân -->
+        <div class="appointment-form-group">
+            <label for="patientName">Tên bệnh nhân <span class="appointment-required">*</span></label>
+            <input type="text" id="patientName"
+                   th:value="${currentPerson.username}"
+                   disabled>
+        </div>
+
+        <div class="appointment-form-row">
+            <div class="appointment-form-group">
+                <label for="email">Email <span class="appointment-required">*</span></label>
+                <input type="email" id="email"
+                       th:value="${currentPerson.email}"
+                       disabled>
+            </div>
+            <div class="appointment-form-group">
+                <label for="phone">Số điện thoại <span class="appointment-required">*</span></label>
+                <input type="tel" id="phone"
+                       th:value="${currentPerson.phone}"
+                       disabled>
+            </div>
+        </div>
+
+        <!-- Thông tin lịch hẹn -->
+        <div class="appointment-section-title">Thông tin lịch hẹn</div>
+
+        <div class="appointment-form-group">
+            <label for="department">Khoa khám <span class="appointment-required">*</span></label>
+            <select id="department" th:field="*{department}">
+                <option value="">-- Chọn khoa --</option>
+                <!-- Chú ý: dùng ${department} vì Controller đặt tên như vậy -->
+                <option th:each="d : ${department}"
+                        th:value="${d.id}"
+                        th:text="${d.name}">
+                </option>
+            </select>
+
+            <small class="error">bug</small>
+        </div>
+
+        <div class="appointment-form-row">
+            <div class="appointment-form-group">
+                <label for="appointmentDate">Ngày khám <span class="appointment-required">*</span></label>
+                <input
+                        type="date"
+                        id="appointmentDate"
+                        th:field="*{appointmentDate}"
+                        name="appointmentDate"
+                        >
+            </div>
+
+            <div class="appointment-form-group">
+                <label for="appointmentTime">Giờ khám <span class="appointment-required">*</span></label>
+                <input
+                        type="time"
+                        id="appointmentTime"
+                        th:field="*{appointmentTime}"
+                        name="appointmentTime"
+                        >
+            </div>
+        </div>
+
+        <!-- Thông tin bổ sung -->
+        <div class="appointment-section-title">Thông tin bổ sung</div>
+
+        <div class="appointment-form-group">
+            <label for="reason">Triệu chứng / Lý do khám</label>
+            <textarea
+                    id="reason"
+                    name="reason"
+                    th:field="*{reason}"
+                    placeholder="Mô tả các triệu chứng hoặc lý do khám..."></textarea>
+        </div>
+
+        <div class="appointment-form-group">
+            <label>
+                <input
+                        type="checkbox"
+                        name="agree"
+                        style="width: auto; margin-right: 8px;">
+                <span>Tôi đồng ý với <strong>điều khoản và chính sách bảo mật</strong></span>
+            </label>
+        </div>
+
+        <!-- Nút hành động -->
+        <div style="margin-bottom: 50px" class="appointment-button-group">
+            <button type="submit" class="appointment-btn-submit">Đặt lịch hẹn</button>
+            <button type="reset" class="appointment-btn-reset">Xóa dữ liệu</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

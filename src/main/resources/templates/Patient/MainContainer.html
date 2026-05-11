@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+
+<div class="main-content" th:fragment="MainContainer()" th:object="${currentPerson}">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title" th:text="'Xin chào, ' + *{username} + ' !'"></h1>
+        <p class="page-subtitle">Quản lý sức khỏe của bạn.</p>
+    </div>
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Lịch khám sắp tới</div>
+            <div class="stat-value" th:text="${Appointments.size()}"></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Đơn thuốc đang dùng</div>
+            <div class="stat-value">3</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Nợ viện phí</div>
+            <div class="stat-value">0₫</div>
+        </div>
+    </div>
+
+    <!-- Main Cards -->
+    <div th:replace="Component/HomeOption :: HomeContent()"></div>
+    <!-- Recent Appointments -->
+    <div class="table-section">
+        <h3 class="section-title">Lịch Khám Sắp Tới</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>Ngày Khám</th>
+                <th>Bác Sĩ</th>
+                <th>Chuyên Khoa</th>
+                <th>Phòng Khám</th>
+                <th>Trạng Thái</th>
+                <th>Hành Động</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="a : ${Appointments}">
+                <td>
+                    <span th:text="${a.appointmentDate}"></span>
+                    -
+                    <span th:text="${a.appointmentTime}"></span>
+                </td>
+                <td th:text="${a.doctor.fullName}"></td>
+                <td th:text="${a.doctor.department.name}"></td>
+                <td th:text="${a.doctor.room}"></td>
+                <td>
+        <span
+                class="badge"
+                th:classappend="
+                ${a.status.name() == 'CONFIRMED'} ? 'badge-success' :
+                (${a.status.name() == 'PENDING'} ? 'badge-warning' :
+                'badge-danger')
+            "
+                th:text="${a.status}">
+        </span>
+                </td>
+                <td>
+                    <button class="card-btn">
+                        Chi tiết
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

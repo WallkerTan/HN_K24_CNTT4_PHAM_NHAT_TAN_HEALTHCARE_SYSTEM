@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="sidebar" th:fragment="Sidebar()">
+    <div class="sidebar-section">
+        <div class="sidebar-title">Menu Chính</div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link active">
+                    <span class="sidebar-icon">📊</span>
+                    <span>Trang Chủ</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link">
+                    <span class="sidebar-icon">📅</span>
+                    <span>Đặt Lịch Khám</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link">
+                    <span class="sidebar-icon">💊</span>
+                    <span>Đơn Thuốc</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link">
+                    <span class="sidebar-icon">📋</span>
+                    <span>Hồ Sơ Cá Nhân</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link">
+                    <span class="sidebar-icon">📋</span>
+                    <span>Hồ Sơ Bệnh Án</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link">
+                    <span class="sidebar-icon">💰</span>
+                    <span>Thanh Toán Viện Phí</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">Khác</div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <a href="#" class="sidebar-link">
+                    <span class="sidebar-icon">⚙️</span>
+                    <span>Cài Đặt</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a th:href="@{/}" class="sidebar-link">
+                    <span class="sidebar-icon">🚪</span>
+                    <span>Đăng Xuất</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>

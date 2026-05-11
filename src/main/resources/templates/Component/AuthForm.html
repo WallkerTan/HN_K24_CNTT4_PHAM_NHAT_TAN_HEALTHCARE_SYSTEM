@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="/static/AuthForm.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=close" />
+</head>
+<body>
+<div th:fragment="Form"
+           th:if="${showform >= 1 && showform <= 5}"
+           class="x  glitch-form-wrapper">
+    <form class="glitch-card flicker-in-1"
+          th:object="${formObject}"
+          th:action="@{${showform == 1 ? '/login/patient' :
+                        (showform == 2 ? '/login/doctor' :
+                        (showform == 3 ? '/login/admin' :
+                        (showform == 4 ? '/register/patient'
+                                       : '/register/doctor')))}}"
+
+          method="post">
+
+        <div class="card-header">
+
+            <div class="card-title">
+
+                <span th:text="${showform == 1 ? 'LOGIN: Bệnh Nhân' :
+                                (showform == 2 ? 'LOGIN: Bác sĩ' :
+                                (showform == 3 ? 'LOGIN: Admin' :
+                                (showform == 4 ? 'REGISTER: Bệnh Nhân'
+                                               : 'REGISTER: Bác sĩ')))}">
+                </span>
+
+            </div>
+            <a style="outline: none;color: white" href="/" class="material-symbols-outlined">close</a>
+
+        </div>
+
+        <div class="card-body">
+
+            <!-- USERNAME -->
+            <div class="form-group">
+
+                <input th:if="${formObject==null}" type="text"
+                       name="username">
+                <input th:if="${formObject!=null}" type="text" name="username" th:field="*{username}">
+                <label class="form-label" data-text="USERNAME"
+                >USERNAME</label>
+                <!-- ERROR -->
+                <small th:if="${errorMessage != null}"
+                       th:text="${errorMessage}"
+                       class="text-danger">
+                </small>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="form-group"
+                 th:if="${showform == 4 || showform == 5}">
+
+                <input th:if="${formObject==null}" type="email"
+                       name="email">
+                <input th:if="${formObject!=null}" type="text" name="email" th:field="*{email}">
+                <label class="form-label" data-text="EMAIL"
+                >EMAIL</label>
+
+                <!-- ERROR -->
+                <small th:if="${errorMessage != null && (showform == 5 || showform == 4)}"
+                       th:text="${errorMessage!=null?errorMessage:emailMessage}"
+                       class="text-danger">
+                </small>
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+
+                <input th:if="${formObject==null}" type="password"
+                       name="password"
+                       >
+                <input th:if="${formObject!=null}" type="text" name="password" th:field="*{password}">
+                <label class="form-label" data-text="PASSWORD"
+                >PASSWORD</label>
+                <!-- ERROR -->
+                <small th:if="${errorMessage != null}"
+                       th:text="${errorMessage!=null?errorMessage:passwordMessage}"
+                       class="text-danger">
+                </small>
+
+            </div>
+
+
+            <button data-text="xác nhận !!"
+                    type="submit" class="submit-btn">
+                <span th:text="${showform <= 3
+                                ? 'Đăng nhập'
+                                : 'Đăng ký'}">
+                </span>
+            </button>
+            <a th:if="${showform!=0 && showform!=3}" th:href="${showform == 1 ? '/register/patient' :
+             (showform == 2 ? '/register/doctor' :
+             (showform == 4 ? '/login/patient'
+                            : '/login/doctor'))}"
+
+                        th:text="${showform <= 3
+             ? 'Tạo tài khoản'
+             : 'Đã có tài khoản'}">
+            </a>
+        </div>
+    </form>
+</div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

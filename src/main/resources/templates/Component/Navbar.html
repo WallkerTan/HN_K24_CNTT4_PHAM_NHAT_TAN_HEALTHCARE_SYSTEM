@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+
+<div class="navbar nb" th:fragment="Navbar()" th:object="${currentPerson}">
+    <div class="navbar-brand">WORLD HEALTH SYSTEM</div>
+    <div class="navbar-right">
+        <div class="navbar-user">
+            <div class="user-avatar">A</div>
+            <span th:text="*{username}"></span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
